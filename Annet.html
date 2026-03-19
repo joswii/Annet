@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE QUEST: Annet's Victory 💖</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+  --pink: #ff6eb4;
+  --deep-pink: #e91e8c;
+  --purple: #9b59b6;
+  --gold: #f7d716;
+  --sky: #87ceeb;
+  --dark: #1a0a2e;
+  --mint: #00e5aa;
+  --red: #ff4757;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--dark);
+  font-family: 'VT323', monospace;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ctext y='16' font-size='16'%3E❤️%3C/text%3E%3C/svg%3E"), auto;
+}
+
+/* ===== HERO SECTION ===== */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0d0721 0%, #1a0a2e 40%, #2d1b4e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stars-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.pixel-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(14px, 3vw, 28px);
+  color: var(--gold);
+  text-align: center;
+  text-shadow: 4px 4px 0 var(--deep-pink), 8px 8px 0 var(--purple);
+  animation: titlePulse 2s infinite alternate;
+  z-index: 10;
+  padding: 0 20px;
+  line-height: 1.8;
+}
+
+@keyframes titlePulse {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.3) drop-shadow(0 0 20px #ff6eb4); }
+}
+
+.subtitle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(8px, 1.5vw, 13px);
+  color: var(--pink);
+  text-align: center;
+  margin-top: 16px;
+  animation: blink 1s step-end infinite;
+  z-index: 10;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.hero-chars {
+  display: flex;
+  gap: 60px;
+  margin-top: 40px;
+  z-index: 10;
+  align-items: flex-end;
+}
+
+/* Sprite sheet animations */
+.sprite-container {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  position: relative;
+}
+
+.char-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--gold);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Boy character using sprite sheet 1 */
+.boy-sprite {
+  width: 80px;
+  height: 100px;
+  background: url('/mnt/user-data/uploads/1000451476.png') no-repeat;
+  background-size: 400% auto;
+  background-position: 0 0;
+  animation: boyIdle 0.8s steps(1) infinite;
+  image-rendering: pixelated;
+}
+
+/* Girl character using sprite sheet 2 */
+.girl-sprite {
+  width: 80px;
+  height: 100px;
+  background: url('/mnt/user-data/uploads/1000451462.png') no-repeat;
+  background-size: 400% auto;
+  background-position: 0 0;
+  animation: girlIdle 0.8s steps(1) infinite;
+  image-rendering: pixelated;
+}
+
+@keyframes boyIdle {
+  0%   { background-position: 0% 0%; }
+  25%  { background-position: 33.3% 0%; }
+  50%  { background-position: 66.6% 0%; }
+  75%  { background-position: 100% 0%; }
+}
+
+@keyframes girlIdle {
+  0%   { background-position: 0% 0%; }
+  25%  { background-position: 33.3% 0%; }
+  50%  { background-position: 66.6% 0%; }
+  75%  { background-position: 100% 0%; }
+}
+
+.heart-burst {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  animation: heartFloat 1.5s ease-out infinite;
+}
+
+@keyframes heartFloat {
+  0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(-40px); opacity: 0; }
+}
+
+.play-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(10px, 2vw, 16px);
+  background: var(--deep-pink);
+  color: white;
+  border: 4px solid var(--gold);
+  padding: 16px 32px;
+  margin-top: 40px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.1s;
+  box-shadow: 6px 6px 0 var(--purple);
+  animation: btnPulse 1s ease-in-out infinite alternate;
+}
+
+.play-btn:hover {
+  background: var(--gold);
+  color: var(--dark);
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--purple);
+}
+
+@keyframes btnPulse {
+  from { box-shadow: 6px 6px 0 var(--purple); }
+  to { box-shadow: 6px 6px 0 var(--pink), 0 0 30px var(--pink); }
+}
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.fheart {
+  position: absolute;
+  bottom: -10%;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== GAME CANVAS SECTION ===== */
+#game-section {
+  background: #0d0721;
+  padding: 40px 20px;
+  display: none;
+}
+
+#game-section.active { display: block; }
+
+.game-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 40px var(--pink), inset 0 0 20px rgba(255,110,180,0.1);
+  position: relative;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.game-ui {
+  background: #1a0a2e;
+  border-top: 4px solid var(--gold);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ui-stat {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(7px, 1.5vw, 11px);
+  color: var(--gold);
+}
+
+.controls-hint {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--pink);
+  text-align: center;
+  padding: 8px;
+  background: #0d0721;
+}
+
+/* Mobile controls */
+.mobile-controls {
+  display: none;
+  justify-content: space-between;
+  padding: 16px;
+  background: #1a0a2e;
+  border-top: 2px solid var(--purple);
+}
+
+@media (max-width: 700px) { .mobile-controls { display: flex; } }
+
+.ctrl-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  background: var(--purple);
+  color: white;
+  border: 3px solid var(--pink);
+  padding: 14px 20px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  border-radius: 4px;
+}
+
+.ctrl-btn:active {
+  background: var(--pink);
+  transform: scale(0.95);
+}
+
+/* ===== LEVEL BADGES ===== */
+.levels-section {
+  padding: 60px 20px;
+  background: linear-gradient(180deg, #0d0721, #1a0a2e);
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(12px, 2.5vw, 20px);
+  color: var(--gold);
+  margin-bottom: 40px;
+  text-shadow: 3px 3px 0 var(--deep-pink);
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.level-card {
+  background: #1a0a2e;
+  border: 3px solid var(--purple);
+  padding: 24px 16px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.level-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,110,180,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.level-card:hover {
+  border-color: var(--pink);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(255,110,180,0.3);
+}
+
+.level-card:hover::before { opacity: 1; }
+
+.level-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--pink);
+  margin-bottom: 12px;
+}
+
+.level-emoji { font-size: 36px; display: block; margin-bottom: 12px; }
+
+.level-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--gold);
+  line-height: 1.6;
+}
+
+.level-desc {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: #aaa;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* ===== DEDICATION SECTION ===== */
+#dedication {
+  background: linear-gradient(180deg, #1a0a2e, #2d0a3e);
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pixel-border {
+  border: 6px solid var(--gold);
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  position: relative;
+  background: rgba(26,10,46,0.95);
+  box-shadow: 0 0 60px rgba(255,110,180,0.4), inset 0 0 40px rgba(255,110,180,0.05);
+}
+
+.pixel-border::before, .pixel-border::after {
+  content: '★';
+  font-size: 24px;
+  color: var(--gold);
+  position: absolute;
+  top: -14px;
+}
+
+.pixel-border::before { left: 20px; }
+.pixel-border::after { right: 20px; }
+
+.ded-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(8px, 2vw, 14px);
+  color: var(--pink);
+  margin-bottom: 32px;
+}
+
+.ded-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(16px, 4vw, 32px);
+  color: var(--gold);
+  text-shadow: 4px 4px 0 var(--deep-pink);
+  animation: nameGlow 2s ease-in-out infinite alternate;
+  margin-bottom: 24px;
+  display: block;
+}
+
+@keyframes nameGlow {
+  from { filter: drop-shadow(0 0 10px var(--gold)); }
+  to { filter: drop-shadow(0 0 30px var(--gold)) drop-shadow(0 0 60px var(--pink)); }
+}
+
+.ded-subtitle {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: #cc9;
+  margin-bottom: 32px;
+}
+
+.final-message {
+  font-family: 'VT323', monospace;
+  font-size: clamp(18px, 3vw, 26px);
+  color: white;
+  line-height: 1.8;
+  margin-bottom: 32px;
+  text-align: left;
+  border-left: 4px solid var(--pink);
+  padding-left: 20px;
+}
+
+.signature {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(10px, 2vw, 16px);
+  color: var(--pink);
+  animation: sigPulse 1.5s infinite alternate;
+}
+
+@keyframes sigPulse {
+  from { color: var(--pink); }
+  to { color: var(--gold); }
+}
+
+/* Confetti */
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall linear infinite;
+  top: -10px;
+  pointer-events: none;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0.3; }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #0d0721;
+  border-top: 4px solid var(--gold);
+  padding: 24px;
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--purple);
+  line-height: 2;
+}
+
+/* Dialog box */
+.dialog-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dialog-overlay.show { display: flex; }
+
+.dialog-box {
+  background: #1a0a2e;
+  border: 6px solid var(--gold);
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 60px var(--pink);
+  animation: dialogIn 0.3s ease-out;
+}
+
+@keyframes dialogIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.dialog-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(10px, 2vw, 16px);
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.dialog-msg {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: white;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.dialog-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.choice-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: var(--purple);
+  color: white;
+  border: 3px solid var(--pink);
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.choice-btn:hover {
+  background: var(--pink);
+  transform: translateX(4px);
+}
+
+.dialog-close {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  background: var(--deep-pink);
+  color: white;
+  border: 3px solid var(--gold);
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+/* Popper wiggle */
+@keyframes popperWiggle {
+  0%,100% { transform: rotate(-8deg) scale(1); }
+  25% { transform: rotate(8deg) scale(1.08); }
+  50% { transform: rotate(-5deg) scale(1.04); }
+  75% { transform: rotate(6deg) scale(1.1); }
+}
+
+@keyframes popperPop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.5) rotate(-15deg); filter: brightness(2) drop-shadow(0 0 30px #f7d716); }
+  60%  { transform: scale(0.8) rotate(10deg); }
+  100% { transform: scale(1.1) rotate(0deg); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0d0721; }
+::-webkit-scrollbar-thumb { background: var(--pink); }
+
+/* Pixel rain effect */
+.pixel-rain {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+}
+
+.pixel-rain.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="stars-bg" id="starsBg"></div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="pixel-title">
+    💖 LOVE QUEST 💖<br>
+    <span style="font-size:0.7em; color:#ff6eb4;">ANNET'S VICTORY</span>
+  </div>
+
+  <div class="subtitle">▶ PRESS START TO BEGIN ◀</div>
+
+  <div class="hero-chars">
+    <div class="sprite-container">
+      <div class="heart-burst">❤️</div>
+      <canvas id="joswinCanvas" width="80" height="100" style="image-rendering:pixelated;"></canvas>
+      <div class="char-label">JOSWIN</div>
+    </div>
+
+    <div style="font-family:'Press Start 2P',monospace;font-size:24px;color:#f7d716;align-self:center;animation:titlePulse 1s infinite alternate;">💕</div>
+
+    <div class="sprite-container">
+      <canvas id="annetCanvas" width="80" height="100" style="image-rendering:pixelated;"></canvas>
+      <div class="char-label">ANNET</div>
+    </div>
+  </div>
+
+  <button class="play-btn" onclick="startGame()">🎮 PLAY GAME 🎮</button>
+  <button class="play-btn" style="margin-top:12px;background:#2d1b4e;font-size:clamp(8px,1.5vw,12px);" onclick="document.getElementById('dedication').scrollIntoView({behavior:'smooth'})">💌 LOVE MESSAGE</button>
+</section>
+
+<!-- ===== GAME SECTION ===== -->
+<section id="game-section">
+  <div style="font-family:'Press Start 2P',monospace;font-size:clamp(10px,2vw,18px);color:#f7d716;text-align:center;margin-bottom:20px;text-shadow:3px 3px 0 #e91e8c;">🎮 LOVE QUEST: ANNET'S VICTORY</div>
+  <div class="game-wrapper">
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    <div class="game-ui">
+      <div class="ui-stat">❤️ <span id="livesDisplay">3</span> LIVES</div>
+      <div class="ui-stat">⭐ <span id="starsDisplay">0</span>/5 STARS</div>
+      <div class="ui-stat">📚 LEVEL <span id="levelDisplay">1</span></div>
+      <div class="ui-stat">💎 <span id="scoreDisplay">0</span> PTS</div>
+    </div>
+    <div class="controls-hint">⬅️➡️ MOVE &nbsp;|&nbsp; ⬆️ / SPACE JUMP &nbsp;|&nbsp; ESC MENU</div>
+    <div class="mobile-controls">
+      <button class="ctrl-btn" id="btnLeft" ontouchstart="keys.left=true" ontouchend="keys.left=false">◀ LEFT</button>
+      <button class="ctrl-btn" id="btnJump" ontouchstart="doJump()" ontouchend="">▲ JUMP</button>
+      <button class="ctrl-btn" id="btnRight" ontouchstart="keys.right=true" ontouchend="keys.right=false">RIGHT ▶</button>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:16px;">
+    <button class="play-btn" style="font-size:9px;" onclick="showHero()">◀ BACK TO HOME</button>
+  </div>
+</section>
+
+<!-- ===== LEVELS SECTION ===== -->
+<section class="levels-section">
+  <div class="section-title">📜 GAME LEVELS</div>
+  <div class="levels-grid">
+    <div class="level-card">
+      <div class="level-num">LEVEL 1</div>
+      <span class="level-emoji">🌸</span>
+      <div class="level-name">START OF LOVE</div>
+      <div class="level-desc">Collect hearts, reach Annet. Your journey begins!</div>
+    </div>
+    <div class="level-card">
+      <div class="level-num">LEVEL 2</div>
+      <span class="level-emoji">🌧</span>
+      <div class="level-name">STRUGGLE LAND</div>
+      <div class="level-desc">Falling books, spikes, and time blocks. Stay strong!</div>
+    </div>
+    <div class="level-card">
+      <div class="level-num">LEVEL 3</div>
+      <span class="level-emoji">💙</span>
+      <div class="level-name">DOUBT ZONE</div>
+      <div class="level-desc">Choose the right words to light up Annet's world.</div>
+    </div>
+    <div class="level-card">
+      <div class="level-num">LEVEL 4</div>
+      <span class="level-emoji">👾</span>
+      <div class="level-name">EXAM BOSS</div>
+      <div class="level-desc">Defeat the Exam Fear Monster with your LOVE BLAST!</div>
+    </div>
+    <div class="level-card" style="border-color:#f7d716;">
+      <div class="level-num">🏆 FINAL</div>
+      <span class="level-emoji">🌅</span>
+      <div class="level-name">RESULT DAY</div>
+      <div class="level-desc">B1 EXAM – PASSED! Celebrate Annet's victory!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEDICATION ===== -->
+<section id="dedication">
+  <div id="confettiContainer"></div>
+  <div class="pixel-border">
+    <div class="ded-title">🏆 CONGRATULATIONS 🏆</div>
+    <span class="ded-name">ANNET KUNJIPENNU</span>
+    <div class="ded-subtitle">✨ B1 EXAM – PASSED! ✨</div>
+
+    <div style="font-size:48px;animation:titlePulse 1s infinite alternate;margin-bottom:24px;">🎉🎊💖🎊🎉</div>
+
+    <div class="final-message">
+      "Annet...<br>
+      You didn't just pass an exam...<br>
+      You proved how strong you are.<br><br>
+      Every level was worth it.<br>
+      Every heart collected was for you.<br><br>
+      I'm always with you ❤️"
+    </div>
+
+    <div class="signature">— JOSWIN 💕</div>
+
+    <div style="margin-top:36px;text-align:center;">
+      <div style="font-family:'Press Start 2P',monospace;font-size:9px;color:#aaa;margin-bottom:16px;animation:blink 1.2s step-end infinite;">👇 TAP THE POPPER TO CELEBRATE! 👇</div>
+      <div id="popperBtn" onclick="popThePopper(event)" style="
+        font-size:72px;
+        display:inline-block;
+        cursor:pointer;
+        transition:transform 0.1s;
+        filter:drop-shadow(0 0 12px #f7d716);
+        animation:popperWiggle 1.5s ease-in-out infinite;
+        user-select:none;
+        -webkit-tap-highlight-color:transparent;
+        position:relative;
+        z-index:10;
+      ">🎉</div>
+      <div id="popperMsg" style="font-family:'Press Start 2P',monospace;font-size:9px;color:#ff6eb4;margin-top:12px;min-height:20px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Full-screen burst canvas -->
+<canvas id="burstCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998;display:none;"></canvas>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  LOVE QUEST: ANNET'S VICTORY &nbsp;|&nbsp; MADE WITH ❤️ BY JOSWIN<br>
+  <span style="color:#ff6eb4;">🌟 ANNET KUNJIPENNU — YOU ARE AMAZING 🌟</span>
+</footer>
+
+<!-- ===== DIALOG ===== -->
+<div class="dialog-overlay" id="dialogOverlay">
+  <div class="dialog-box">
+    <div class="dialog-title" id="dialogTitle">ANNET SAYS...</div>
+    <div class="dialog-msg" id="dialogMsg">Loading...</div>
+    <div class="dialog-choices" id="dialogChoices"></div>
+    <button class="dialog-close" id="dialogClose" onclick="closeDialog()">▶ CONTINUE</button>
+  </div>
+</div>
+
+<!-- Pixel heart rain -->
+<canvas class="pixel-rain" id="heartRain"></canvas>
+
+<script>
+// ===== STAR BACKGROUND =====
+const starsBg = document.getElementById('starsBg');
+for (let i = 0; i < 100; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 3 + 1;
+  s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s;`;
+  starsBg.appendChild(s);
+}
+
+// ===== FLOATING HEARTS =====
+const fhContainer = document.getElementById('floatingHearts');
+const heartEmojis = ['❤️','💕','💖','💗','💝','💞','✨'];
+for (let i = 0; i < 15; i++) {
+  const h = document.createElement('div');
+  h.className = 'fheart';
+  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.cssText = `left:${Math.random()*100}%;animation-duration:${4+Math.random()*6}s;animation-delay:${Math.random()*8}s;font-size:${14+Math.random()*16}px;`;
+  fhContainer.appendChild(h);
+}
+
+// ===== SPRITE RENDERING =====
+const boy_img = new Image();
+const girl_img = new Image();
+boy_img.src = '/mnt/user-data/uploads/1000451476.png';
+girl_img.src = '/mnt/user-data/uploads/1000451462.png';
+
+// Render hero preview sprites
+function renderHeroSprites() {
+  // Boy canvas
+  const bc = document.getElementById('joswinCanvas');
+  const bctx = bc.getContext('2d');
+  const gc = document.getElementById('annetCanvas');
+  const gctx = gc.getContext('2d');
+
+  // We'll cycle through frames from the sprite sheet
+  // Sheet is 4 cols, multiple rows
+  // Row 1 = idle (4 frames)
+  let frame = 0;
+  let row = 0;
+
+  function drawBoyFrame(f) {
+    bctx.clearRect(0, 0, 80, 100);
+    if (boy_img.complete && boy_img.naturalWidth) {
+      const fw = boy_img.naturalWidth / 4;
+      const fh = boy_img.naturalHeight / 4; // approx rows
+      const col = f % 4;
+      const r = 0;
+      bctx.drawImage(boy_img, col * fw, r * fh, fw, fh, 0, 0, 80, 100);
+    } else {
+      // Fallback pixel boy
+      bctx.fillStyle = '#f5c07a';
+      bctx.fillRect(28, 5, 24, 24); // head
+      bctx.fillStyle = '#1a1a1a';
+      bctx.fillRect(30, 3, 20, 10); // hair
+      bctx.fillStyle = '#d4622a';
+      bctx.fillRect(24, 29, 32, 36); // body
+      bctx.fillStyle = '#f5c07a';
+      bctx.fillRect(18, 30, 10, 24); // left arm
+      bctx.fillRect(52, 30, 10, 24); // right arm
+      bctx.fillStyle = '#888';
+      bctx.fillRect(26, 65, 14, 26); // left leg
+      bctx.fillRect(40, 65, 14, 26); // right leg
+    }
+  }
+
+  function drawGirlFrame(f) {
+    gctx.clearRect(0, 0, 80, 100);
+    if (girl_img.complete && girl_img.naturalWidth) {
+      const fw = girl_img.naturalWidth / 4;
+      const fh = girl_img.naturalHeight / 4;
+      const col = f % 4;
+      gctx.drawImage(girl_img, col * fw, 0, fw, fh, 0, 0, 80, 100);
+    } else {
+      // Fallback pixel girl
+      gctx.fillStyle = '#f5c07a';
+      gctx.fillRect(28, 5, 24, 24);
+      gctx.fillStyle = '#1a1a1a';
+      gctx.fillRect(25, 2, 30, 15);
+      gctx.fillStyle = '#e63462';
+      gctx.fillRect(22, 29, 36, 38);
+      gctx.fillStyle = '#f5c07a';
+      gctx.fillRect(16, 30, 10, 22);
+      gctx.fillRect(54, 30, 10, 22);
+      gctx.fillStyle = '#555';
+      gctx.fillRect(27, 67, 12, 24);
+      gctx.fillRect(41, 67, 12, 24);
+    }
+  }
+
+  let heroFrame = 0;
+  setInterval(() => {
+    drawBoyFrame(heroFrame % 4);
+    drawGirlFrame(heroFrame % 4);
+    heroFrame++;
+  }, 200);
+}
+
+boy_img.onload = girl_img.onload = renderHeroSprites;
+renderHeroSprites(); // also call immediately for fallback
+
+// ===== GAME ENGINE =====
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let gameState = 'menu';
+let score = 0;
+let lives = 3;
+let stars = 0;
+let currentLevel = 1;
+let gameFrame = 0;
+let shieldActive = false;
+let shieldTimer = 0;
+let loveBlastReady = false;
+let dialogPending = null;
+
+const keys = { left: false, right: false, up: false, space: false };
+
+// Player
+const player = {
+  x: 80, y: 250, w: 40, h: 50,
+  vx: 0, vy: 0,
+  onGround: false,
+  facing: 1, // 1 = right, -1 = left
+  frame: 0,
+  animTimer: 0,
+  animRow: 0, // 0=idle, 1=run, 2=jump
+  isRunning: false,
+  isJumping: false,
+};
+
+// Annet (goal)
+const annet = {
+  x: 680, y: 220, w: 40, h: 50,
+  frame: 0, animTimer: 0, reached: false,
+  bounce: 0,
+};
+
+// Platforms, collectibles, obstacles, boss
+let platforms = [];
+let hearts = [];
+let starsObj = [];
+let obstacles = [];
+let boss = null;
+let particles = [];
+let dialogQueue = [];
+let levelComplete = false;
+let levelTimer = 0;
+let choiceMode = false;
+
+// Colors per level
+const levelThemes = [
+  { sky: ['#87ceeb','#a8d8ea','#3a7bd5'], ground: '#4a9e4f', accent: '#ff6eb4' },
+  { sky: ['#2c2c54','#474787','#1b1b2f'], ground: '#555', accent: '#ff6b6b' },
+  { sky: ['#0d0d2b','#1a1a4b','#0a0a1f'], ground: '#333', accent: '#9b59b6' },
+  { sky: ['#1a0a2e','#3d0b58','#0d0721'], ground: '#222', accent: '#f7d716' },
+  { sky: ['#ff9a56','#ffb347','#ff7043'], ground: '#7cb87c', accent: '#f7d716' },
+];
+
+// Dialogues per level
+const levelDialogs = [
+  { title: 'LEVEL 1: START OF LOVE', lines: ['Annet: "Joswin... I\'m scared about my exam..."', 'Joswin: "Don\'t worry! I\'ll help you reach your dream! ❤️"'] },
+  { title: 'LEVEL 2: STRUGGLE LAND', lines: ['Joswin: "Stay strong, Annet!"', 'Annet: "It\'s getting hard... but I won\'t give up!"'] },
+  { title: 'LEVEL 3: DOUBT ZONE', lines: ['Annet is sitting alone... she needs your words!', 'Choose what to say to her:'], choices: ['❤️ I believe in you', '💪 You are strong', '🌟 You will pass'] },
+  { title: 'LEVEL 4: EXAM BOSS!', lines: ['👾 EXAM FEAR appears!', 'Joswin: "This ends now... for Annet!"', 'TIP: Collect 10 hearts for LOVE BLAST!'] },
+  { title: '🌅 RESULT DAY!', lines: ['📢 RESULT: B1 EXAM – PASSED! 🎉', 'Annet: "Joswin!! I DID IT!!"', '💖 You did it together!'] },
+];
+
+function initLevel(lvl) {
+  platforms = [];
+  hearts = [];
+  starsObj = [];
+  obstacles = [];
+  boss = null;
+  particles = [];
+  levelComplete = false;
+  levelTimer = 0;
+  choiceMode = false;
+  shieldActive = false;
+  stars = 0;
+
+  player.x = 60;
+  player.y = 250;
+  player.vx = 0;
+  player.vy = 0;
+  annet.reached = false;
+  annet.bounce = 0;
+
+  const W = 800, H = 400;
+
+  if (lvl === 1) {
+    // START OF LOVE - bright and happy
+    annet.x = 680; annet.y = 200;
+    platforms = [
+      { x: 0, y: 340, w: 200, h: 20 },
+      { x: 220, y: 280, w: 120, h: 20 },
+      { x: 380, y: 220, w: 120, h: 20 },
+      { x: 520, y: 260, w: 120, h: 20 },
+      { x: 650, y: 230, w: 150, h: 20 },
+      { x: 0, y: 380, w: 800, h: 20 }, // ground
+    ];
+    spawnHearts(8);
+    spawnStars(5);
+    spawnObstacles(3, 'book');
+
+  } else if (lvl === 2) {
+    // STRUGGLE LAND - harder
+    annet.x = 700; annet.y = 160;
+    platforms = [
+      { x: 0, y: 340, w: 150, h: 20 },
+      { x: 200, y: 290, w: 80, h: 20, moving: true, vx: 1, bounds: [200,350] },
+      { x: 320, y: 240, w: 80, h: 20 },
+      { x: 440, y: 190, w: 80, h: 20, moving: true, vx: -1.2, bounds: [380,520] },
+      { x: 580, y: 170, w: 120, h: 20 },
+      { x: 700, y: 140, w: 100, h: 20 },
+      { x: 0, y: 380, w: 800, h: 20 },
+    ];
+    spawnHearts(6);
+    spawnStars(5);
+    spawnObstacles(6, 'spike');
+
+  } else if (lvl === 3) {
+    // DOUBT ZONE - dark, choice-based
+    annet.x = 400; annet.y = 250;
+    choiceMode = true;
+    platforms = [
+      { x: 0, y: 380, w: 800, h: 20 },
+      { x: 100, y: 300, w: 100, h: 20 },
+      { x: 250, y: 250, w: 100, h: 20 },
+      { x: 380, y: 260, w: 80, h: 20 },
+      { x: 500, y: 220, w: 100, h: 20 },
+      { x: 650, y: 290, w: 100, h: 20 },
+    ];
+    spawnHearts(5);
+    spawnStars(5);
+
+  } else if (lvl === 4) {
+    // EXAM BOSS
+    annet.x = 650; annet.y = 180;
+    platforms = [
+      { x: 0, y: 380, w: 800, h: 20 },
+      { x: 0, y: 300, w: 100, h: 20 },
+      { x: 600, y: 160, w: 200, h: 20 },
+      { x: 300, y: 230, w: 150, h: 20, moving: true, vx: 1.5, bounds: [200,450] },
+    ];
+    boss = { x: 360, y: 80, w: 80, h: 80, hp: 10, maxHp: 10, frame: 0, timer: 0, angry: false, bullets: [] };
+    spawnHearts(10);
+    spawnStars(3);
+
+  } else if (lvl === 5) {
+    // RESULT DAY
+    annet.x = 360; annet.y = 220;
+    platforms = [
+      { x: 0, y: 380, w: 800, h: 20 },
+      { x: 100, y: 280, w: 200, h: 20 },
+      { x: 350, y: 240, w: 200, h: 20 },
+      { x: 600, y: 290, w: 180, h: 20 },
+    ];
+    spawnHearts(12);
+    for (let i = 0; i < 20; i++) spawnParticle(Math.random()*800, Math.random()*400, '⭐', 2);
+  }
+}
+
+function spawnHearts(n) {
+  for (let i = 0; i < n; i++) {
+    hearts.push({
+      x: 100 + Math.random() * 600,
+      y: 100 + Math.random() * 220,
+      collected: false,
+      bounce: Math.random() * Math.PI * 2,
+    });
+  }
+}
+
+function spawnStars(n) {
+  for (let i = 0; i < n; i++) {
+    starsObj.push({
+      x: 100 + Math.random() * 600,
+      y: 80 + Math.random() * 240,
+      collected: false,
+      spin: Math.random() * Math.PI * 2,
+    });
+  }
+}
+
+function spawnObstacles(n, type) {
+  for (let i = 0; i < n; i++) {
+    obstacles.push({
+      x: 200 + Math.random() * 500,
+      y: type === 'book' ? (200 + Math.random() * 140) : 355,
+      w: 30, h: 30,
+      type,
+      vy: type === 'book' ? (1 + Math.random() * 2) : 0,
+      vx: type === 'spike' ? (0.5 + Math.random()) * (Math.random() > 0.5 ? 1 : -1) : 0,
+    });
+  }
+}
+
+function spawnParticle(x, y, emoji, vspeed) {
+  particles.push({ x, y, emoji, vx: (Math.random()-0.5)*4, vy: -vspeed - Math.random()*3, life: 60+Math.random()*60, maxLife: 120 });
+}
+
+function doJump() {
+  if (player.onGround) {
+    player.vy = -12;
+    player.onGround = false;
+    player.isJumping = true;
+  }
+}
+
+// ===== GAME LOOP =====
+function gameLoop() {
+  requestAnimationFrame(gameLoop);
+  if (gameState !== 'playing') return;
+
+  gameFrame++;
+  update();
+  render();
+}
+
+function update() {
+  const level = currentLevel;
+
+  // Player movement
+  if (keys.left) { player.vx = -3.5; player.facing = -1; player.isRunning = true; }
+  else if (keys.right) { player.vx = 3.5; player.facing = 1; player.isRunning = true; }
+  else { player.vx *= 0.8; player.isRunning = false; }
+
+  if ((keys.up || keys.space) && player.onGround) doJump();
+
+  // Gravity
+  player.vy += 0.5;
+  player.x += player.vx;
+  player.y += player.vy;
+
+  // Clamp X
+  player.x = Math.max(0, Math.min(760, player.x));
+
+  // Platform collision
+  player.onGround = false;
+  for (const p of platforms) {
+    if (p.moving) {
+      p.x += p.vx;
+      if (p.x < p.bounds[0] || p.x + p.w > p.bounds[1]) p.vx *= -1;
+    }
+    if (player.x + player.w > p.x && player.x < p.x + p.w &&
+        player.y + player.h > p.y && player.y + player.h < p.y + p.h + 15 &&
+        player.vy >= 0) {
+      player.y = p.y - player.h;
+      player.vy = 0;
+      player.onGround = true;
+      player.isJumping = false;
+    }
+  }
+
+  // Fall off screen
+  if (player.y > 420) {
+    lives--;
+    updateHUD();
+    if (lives <= 0) { gameOver(); return; }
+    player.x = 60; player.y = 200; player.vy = 0;
+    for (let i = 0; i < 8; i++) spawnParticle(player.x, player.y, '💔', 1);
+  }
+
+  // Collect hearts
+  for (const h of hearts) {
+    if (!h.collected && Math.abs(player.x + 20 - h.x) < 28 && Math.abs(player.y + 25 - h.y) < 28) {
+      h.collected = true;
+      score += 10;
+      if (lives < 5) lives++;
+      loveBlastReady = (lives >= 10);
+      updateHUD();
+      for (let i = 0; i < 6; i++) spawnParticle(h.x, h.y, '❤️', 2);
+    }
+    h.bounce += 0.05;
+  }
+
+  // Collect stars
+  for (const s of starsObj) {
+    if (!s.collected && Math.abs(player.x + 20 - s.x) < 28 && Math.abs(player.y + 25 - s.y) < 28) {
+      s.collected = true;
+      score += 20;
+      stars++;
+      if (stars >= 5 && !shieldActive) { shieldActive = true; shieldTimer = 300; }
+      updateHUD();
+      for (let i = 0; i < 6; i++) spawnParticle(s.x, s.y, '⭐', 2);
+    }
+    s.spin += 0.08;
+  }
+
+  // Shield timer
+  if (shieldActive) {
+    shieldTimer--;
+    if (shieldTimer <= 0) shieldActive = false;
+  }
+
+  // Obstacles
+  for (const o of obstacles) {
+    o.x += o.vx;
+    o.y += o.vy;
+    if (o.type === 'book') {
+      if (o.y > 380) { o.y = 60 + Math.random()*100; o.x = 100 + Math.random()*600; }
+    }
+    if (o.type === 'spike') {
+      if (o.x < 50 || o.x > 750) o.vx *= -1;
+    }
+    // Collision
+    if (!shieldActive && player.x + player.w > o.x && player.x < o.x + o.w &&
+        player.y + player.h > o.y && player.y < o.y + o.h) {
+      lives--;
+      updateHUD();
+      if (lives <= 0) { gameOver(); return; }
+      player.x = 60; player.y = 200; player.vy = 0;
+      for (let i = 0; i < 6; i++) spawnParticle(o.x, o.y, '💥', 2);
+    }
+  }
+
+  // Boss
+  if (boss) {
+    boss.timer++;
+    boss.frame = Math.floor(boss.timer / 20) % 4;
+    // Hover
+    boss.y = 80 + Math.sin(gameFrame * 0.03) * 20;
+    boss.angry = boss.hp < 5;
+    // Shoot bullets
+    if (boss.timer % (boss.angry ? 40 : 80) === 0) {
+      boss.bullets.push({ x: boss.x + 40, y: boss.y + 40, vx: (player.x - boss.x) * 0.015, vy: (player.y - boss.y) * 0.015 });
+    }
+    // Move bullets
+    for (const b of boss.bullets) { b.x += b.vx; b.y += b.vy; }
+    boss.bullets = boss.bullets.filter(b => b.x > 0 && b.x < 800 && b.y > 0 && b.y < 400);
+    // Bullet collision
+    for (const b of boss.bullets) {
+      if (!shieldActive && player.x + player.w > b.x && player.x < b.x + 15 &&
+          player.y + player.h > b.y && player.y < b.y + 15) {
+        lives--;
+        updateHUD();
+        if (lives <= 0) { gameOver(); return; }
+        b.x = -100;
+      }
+    }
+    // Player attack boss (jump on it)
+    if (player.x + player.w > boss.x && player.x < boss.x + boss.w &&
+        player.y + player.h > boss.y && player.y < boss.y + boss.h && player.vy > 0) {
+      boss.hp--;
+      player.vy = -8;
+      score += 50;
+      updateHUD();
+      for (let i = 0; i < 8; i++) spawnParticle(boss.x + 40, boss.y + 40, '💥', 3);
+      if (boss.hp <= 0) {
+        for (let i = 0; i < 20; i++) spawnParticle(boss.x + 40, boss.y + 40, '💖', 4);
+        boss = null;
+      }
+    }
+    // Love blast
+    if (loveBlastReady && boss) {
+      loveBlastReady = false;
+      boss.hp = 0;
+      for (let i = 0; i < 30; i++) spawnParticle(400, 200, '💖', 5);
+      boss = null;
+    }
+  }
+
+  // Reach Annet
+  annet.bounce += 0.07;
+  if (!annet.reached && !levelComplete && (level !== 4 || !boss)) {
+    if (Math.abs(player.x + 20 - annet.x - 20) < 50 && Math.abs(player.y + 25 - annet.y - 25) < 60) {
+      if (level !== 4 || !boss) {
+        annet.reached = true;
+        levelComplete = true;
+        levelTimer = 0;
+        score += 100;
+        for (let i = 0; i < 20; i++) spawnParticle(annet.x + 20, annet.y + 20, '💕', 3);
+      }
+    }
+  }
+
+  // Level complete timer
+  if (levelComplete) {
+    levelTimer++;
+    if (levelTimer === 60) {
+      if (currentLevel < 5) {
+        showLevelDialog(currentLevel, () => {
+          currentLevel++;
+          updateHUD();
+          initLevel(currentLevel);
+        });
+      } else {
+        // GAME WON
+        gameWon();
+      }
+    }
+  }
+
+  // Choice mode
+  if (choiceMode && annet.reached && !levelComplete) {
+    // handled via dialog
+  }
+
+  // Player animation
+  player.animTimer++;
+  if (player.animTimer >= 8) {
+    player.frame = (player.frame + 1) % 4;
+    player.animTimer = 0;
+  }
+
+  // Particles
+  for (const p of particles) { p.x += p.vx; p.y += p.vy; p.vy += 0.1; p.life--; }
+  particles = particles.filter(p => p.life > 0);
+
+  // Annet choice trigger for level 3
+  if (currentLevel === 3 && !annet.reached && choiceMode) {
+    if (Math.abs(player.x + 20 - annet.x - 20) < 60 && Math.abs(player.y - annet.y) < 80) {
+      if (!dialogPending) {
+        dialogPending = true;
+        showChoiceDialog();
+      }
+    }
+  }
+}
+
+function render() {
+  const W = 800, H = 400;
+  const theme = levelThemes[Math.min(currentLevel - 1, 4)];
+
+  // Sky gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  theme.sky.forEach((c, i) => grad.addColorStop(i / (theme.sky.length - 1), c));
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Stars in dark levels
+  if (currentLevel >= 2) {
+    ctx.fillStyle = 'white';
+    for (let i = 0; i < 40; i++) {
+      const sx = (i * 37 + gameFrame * 0.2) % 800;
+      const sy = (i * 19) % 200;
+      const ss = ((gameFrame + i * 7) % 30 < 15) ? 2 : 1;
+      ctx.fillRect(sx, sy, ss, ss);
+    }
+  }
+
+  // Clouds (level 1, 5)
+  if (currentLevel === 1 || currentLevel === 5) {
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    for (let i = 0; i < 4; i++) {
+      const cx = ((i * 200 + gameFrame * 0.4) % 900) - 50;
+      const cy = 40 + i * 25;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+      ctx.arc(cx + 30, cy - 10, 25, 0, Math.PI * 2);
+      ctx.arc(cx + 60, cy, 28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Platforms
+  for (const p of platforms) {
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.fillRect(p.x + 4, p.y + 4, p.w, p.h);
+    // Main
+    ctx.fillStyle = p.y > 360 ? (theme.sky[2] === '#4a9e4f' ? '#4a9e4f' : '#5a5a6a') : theme.accent;
+    ctx.fillRect(p.x, p.y, p.w, p.h);
+    // Top highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fillRect(p.x, p.y, p.w, 4);
+    // Pixel border
+    ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(p.x, p.y, p.w, p.h);
+  }
+
+  // Ground decoration
+  if (currentLevel === 1 || currentLevel === 5) {
+    ctx.fillStyle = '#3a8c3f';
+    for (let gx = 0; gx < 800; gx += 20) {
+      const h = 4 + Math.sin(gx * 0.3 + gameFrame * 0.05) * 2;
+      ctx.fillRect(gx, 376, 12, h);
+    }
+  }
+
+  // Hearts
+  for (const h of hearts) {
+    if (!h.collected) {
+      ctx.save();
+      ctx.translate(h.x, h.y + Math.sin(h.bounce) * 4);
+      ctx.font = '20px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('❤️', 0, 0);
+      ctx.restore();
+    }
+  }
+
+  // Stars
+  for (const s of starsObj) {
+    if (!s.collected) {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.spin);
+      ctx.font = '18px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('⭐', 0, 0);
+      ctx.restore();
+    }
+  }
+
+  // Obstacles
+  for (const o of obstacles) {
+    ctx.font = '24px serif';
+    ctx.textAlign = 'center';
+    if (o.type === 'book') ctx.fillText('📚', o.x + 15, o.y + 20);
+    else if (o.type === 'spike') {
+      ctx.fillStyle = '#ff4757';
+      ctx.beginPath();
+      ctx.moveTo(o.x + 15, o.y);
+      ctx.lineTo(o.x, o.y + 30);
+      ctx.lineTo(o.x + 30, o.y + 30);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  // Boss
+  if (boss) {
+    const pulse = Math.sin(gameFrame * 0.1) * 5;
+    ctx.save();
+    ctx.translate(boss.x + 40, boss.y + 40);
+    if (boss.angry) ctx.fillStyle = '#ff4757';
+    else ctx.fillStyle = '#9b59b6';
+    ctx.fillRect(-40, -40, 80, 80);
+    ctx.fillStyle = boss.angry ? '#ff0000' : '#000';
+    ctx.fillRect(-20, -15, 12, 16); // left eye
+    ctx.fillRect(8, -15, 12, 16);  // right eye
+    ctx.fillRect(-16, 10, 32, 8);  // mouth
+    ctx.fillStyle = 'white';
+    ctx.fillRect(-14, -13, 8, 12);
+    ctx.fillRect(10, -13, 8, 12);
+    // Boss HP bar
+    ctx.fillStyle = '#333';
+    ctx.fillRect(-40, -56, 80, 10);
+    ctx.fillStyle = boss.angry ? '#ff4757' : '#9b59b6';
+    ctx.fillRect(-40, -56, 80 * (boss.hp / boss.maxHp), 10);
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-40, -56, 80, 10);
+    // Boss label
+    ctx.font = '9px monospace';
+    ctx.fillStyle = 'white';
+    ctx.textAlign = 'center';
+    ctx.fillText('EXAM FEAR', 0, -62);
+    ctx.restore();
+
+    // Bullets
+    for (const b of boss.bullets) {
+      ctx.font = '16px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('❓', b.x, b.y);
+    }
+
+    // Love blast indicator
+    if (lives >= 10) {
+      ctx.font = '9px monospace';
+      ctx.fillStyle = '#f7d716';
+      ctx.textAlign = 'center';
+      ctx.fillText('💖 LOVE BLAST READY! COLLECT ❤️x10', 400, 20);
+    }
+  }
+
+  // Annet
+  if (!annet.reached) {
+    ctx.save();
+    ctx.translate(annet.x + 20, annet.y + Math.sin(annet.bounce) * 3);
+    // Draw annet from sprite or fallback
+    if (girl_img.complete && girl_img.naturalWidth) {
+      const fw = girl_img.naturalWidth / 4;
+      const fh = girl_img.naturalHeight / 4;
+      const aframe = Math.floor(gameFrame / 12) % 4;
+      ctx.drawImage(girl_img, aframe * fw, 0, fw, fh, -20, -50, 40, 50);
+    } else {
+      // Pixel girl fallback
+      ctx.fillStyle = '#f5c07a';
+      ctx.fillRect(-12, -46, 24, 20); // head
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(-14, -50, 28, 12); // hair
+      ctx.fillStyle = '#e63462';
+      ctx.fillRect(-14, -26, 28, 26); // dress
+      ctx.fillStyle = '#555';
+      ctx.fillRect(-10, 0, 8, 12); // legs
+      ctx.fillRect(2, 0, 8, 12);
+    }
+    // Name tag
+    ctx.font = 'bold 10px monospace';
+    ctx.fillStyle = '#f7d716';
+    ctx.textAlign = 'center';
+    ctx.fillText('ANNET', 0, -58);
+    ctx.restore();
+  } else {
+    // Happy Annet
+    ctx.font = '28px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('🥰', annet.x + 20, annet.y);
+  }
+
+  // Player (Joswin)
+  ctx.save();
+  ctx.translate(player.x + 20, player.y);
+  if (player.facing === -1) ctx.scale(-1, 1);
+
+  if (boy_img.complete && boy_img.naturalWidth) {
+    const fw = boy_img.naturalWidth / 4;
+    const totalRows = Math.round(boy_img.naturalHeight / (boy_img.naturalWidth / 4));
+    let row = 0;
+    if (player.isJumping) row = 2;
+    else if (player.isRunning) row = 1;
+    const rowH = boy_img.naturalHeight / Math.max(totalRows, 3);
+    ctx.drawImage(boy_img, player.frame * fw, row * rowH, fw, rowH, -20, -50, 40, 50);
+  } else {
+    // Pixel boy fallback
+    ctx.fillStyle = '#f5c07a';
+    ctx.fillRect(-12, -46, 24, 20);
+    ctx.fillStyle = '#111';
+    ctx.fillRect(-13, -50, 26, 10);
+    ctx.fillStyle = '#d4622a';
+    ctx.fillRect(-14, -26, 28, 28);
+    ctx.fillStyle = '#888';
+    ctx.fillRect(-10, 2, 9, 14);
+    ctx.fillRect(1, 2, 9, 14);
+  }
+
+  ctx.restore();
+
+  // Shield effect
+  if (shieldActive) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(0,229,170,${0.4 + Math.sin(gameFrame * 0.2) * 0.3})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(player.x + 20, player.y - 20, 35 + Math.sin(gameFrame * 0.15) * 5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Particles
+  for (const p of particles) {
+    ctx.globalAlpha = p.life / p.maxLife;
+    ctx.font = '14px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(p.emoji, p.x, p.y);
+  }
+  ctx.globalAlpha = 1;
+
+  // Level complete message
+  if (levelComplete) {
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(200, 150, 400, 100);
+    ctx.strokeStyle = '#f7d716';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(200, 150, 400, 100);
+    ctx.font = 'bold 16px monospace';
+    ctx.fillStyle = '#f7d716';
+    ctx.textAlign = 'center';
+    ctx.fillText('💖 LEVEL COMPLETE! 💖', 400, 195);
+    ctx.font = '12px monospace';
+    ctx.fillStyle = '#ff6eb4';
+    ctx.fillText(`+100 PTS   SCORE: ${score}`, 400, 225);
+  }
+
+  // HUD overlay
+  ctx.font = '9px monospace';
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.fillRect(0, 0, 800, 18);
+  ctx.fillStyle = '#f7d716';
+  ctx.textAlign = 'left';
+  ctx.fillText(`❤️ ${lives}  ⭐ ${stars}/5  📍 LV${currentLevel}  💎 ${score}`, 8, 13);
+  if (shieldActive) {
+    ctx.fillStyle = '#00e5aa';
+    ctx.textAlign = 'right';
+    ctx.fillText(`💚 SHIELD ${shieldTimer}`, 792, 13);
+  }
+}
+
+function updateHUD() {
+  document.getElementById('livesDisplay').textContent = lives;
+  document.getElementById('starsDisplay').textContent = stars;
+  document.getElementById('levelDisplay').textContent = currentLevel;
+  document.getElementById('scoreDisplay').textContent = score;
+}
+
+function showLevelDialog(lvl, callback) {
+  const d = levelDialogs[lvl - 1];
+  gameState = 'dialog';
+  const overlay = document.getElementById('dialogOverlay');
+  const title = document.getElementById('dialogTitle');
+  const msg = document.getElementById('dialogMsg');
+  const choices = document.getElementById('dialogChoices');
+  const closeBtn = document.getElementById('dialogClose');
+
+  title.textContent = d.title;
+  msg.innerHTML = d.lines.join('<br>');
+  choices.innerHTML = '';
+  closeBtn.style.display = 'inline-block';
+
+  closeBtn.onclick = () => {
+    overlay.classList.remove('show');
+    gameState = 'playing';
+    if (callback) callback();
+  };
+
+  overlay.classList.add('show');
+}
+
+function showChoiceDialog() {
+  const d = levelDialogs[2]; // level 3
+  gameState = 'dialog';
+  const overlay = document.getElementById('dialogOverlay');
+  const title = document.getElementById('dialogTitle');
+  const msg = document.getElementById('dialogMsg');
+  const choices = document.getElementById('dialogChoices');
+  const closeBtn = document.getElementById('dialogClose');
+
+  title.textContent = 'ANNET NEEDS YOUR WORDS...';
+  msg.innerHTML = 'Annet is sitting alone in the dark...<br>What do you say to her?';
+  choices.innerHTML = '';
+  closeBtn.style.display = 'none';
+
+  d.choices.forEach(choice => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = choice;
+    btn.onclick = () => {
+      title.textContent = '💡 ANNET SMILES!';
+      msg.innerHTML = `You said: "${choice}"<br><br>Annet: "Thank you, Joswin... I feel better now. 💖"`;
+      choices.innerHTML = '';
+      closeBtn.style.display = 'inline-block';
+      closeBtn.textContent = '▶ CONTINUE';
+      closeBtn.onclick = () => {
+        overlay.classList.remove('show');
+        gameState = 'playing';
+        annet.reached = true;
+        levelComplete = true;
+        levelTimer = 0;
+        score += 100;
+        for (let i = 0; i < 20; i++) spawnParticle(annet.x + 20, annet.y, '💕', 3);
+      };
+    };
+    choices.appendChild(btn);
+  });
+
+  overlay.classList.add('show');
+}
+
+function gameOver() {
+  gameState = 'over';
+  const overlay = document.getElementById('dialogOverlay');
+  document.getElementById('dialogTitle').textContent = '💔 GAME OVER';
+  document.getElementById('dialogMsg').innerHTML = `Score: ${score}<br><br>Don't give up! Try again for Annet! 💪`;
+  document.getElementById('dialogChoices').innerHTML = '';
+  const closeBtn = document.getElementById('dialogClose');
+  closeBtn.textContent = '▶ TRY AGAIN';
+  closeBtn.style.display = 'inline-block';
+  closeBtn.onclick = () => {
+    overlay.classList.remove('show');
+    lives = 3; score = 0; stars = 0; currentLevel = 1;
+    updateHUD();
+    initLevel(1);
+    showLevelDialog(1, () => { gameState = 'playing'; });
+  };
+  overlay.classList.add('show');
+}
+
+function gameWon() {
+  gameState = 'won';
+  const overlay = document.getElementById('dialogOverlay');
+  document.getElementById('dialogTitle').textContent = '🏆 CONGRATULATIONS! 🏆';
+  document.getElementById('dialogMsg').innerHTML = `📢 RESULT: B1 EXAM – PASSED! 🎉<br><br>Annet: "Joswin!! I DID IT!!"<br><br>Final Score: ${score} 💖<br><br>"You proved how strong you are!"`;
+  document.getElementById('dialogChoices').innerHTML = '';
+  const closeBtn = document.getElementById('dialogClose');
+  closeBtn.textContent = '💖 CELEBRATE!';
+  closeBtn.style.display = 'inline-block';
+  closeBtn.onclick = () => {
+    overlay.classList.remove('show');
+    triggerCelebration();
+    document.getElementById('dedication').scrollIntoView({ behavior: 'smooth' });
+  };
+  overlay.classList.add('show');
+  triggerHeartRain();
+}
+
+// ===== UI FUNCTIONS =====
+function startGame() {
+  document.getElementById('hero').style.display = 'none';
+  document.getElementById('game-section').classList.add('active');
+  lives = 3; score = 0; stars = 0; currentLevel = 1;
+  updateHUD();
+  initLevel(1);
+  showLevelDialog(1, () => { gameState = 'playing'; });
+}
+
+function showHero() {
+  gameState = 'menu';
+  document.getElementById('hero').style.display = 'flex';
+  document.getElementById('game-section').classList.remove('active');
+}
+
+function closeDialog() {
+  document.getElementById('dialogOverlay').classList.remove('show');
+  if (gameState === 'dialog') gameState = 'playing';
+}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
+  if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') { keys.up = true; keys.space = true; }
+  if (e.key === 'Escape') showHero();
+  e.preventDefault();
+});
+
+document.addEventListener('keyup', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+  if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') { keys.up = false; keys.space = false; }
+});
+
+// ===== POPPER CELEBRATION =====
+let popCount = 0;
+const popMessages = [
+  '🎊 POP! 🎊',
+  '💥 BOOM! 💥',
+  '✨ YAY ANNET! ✨',
+  '🏆 YOU PASSED! 🏆',
+  '💖 JOSWIN LOVES YOU! 💖',
+  '🌟 SUPERSTAR! 🌟',
+  '🎉 CONGRATULATIONS! 🎉',
+];
+
+function popThePopper(event) {
+  popCount++;
+  const btn = document.getElementById('popperBtn');
+  const msg = document.getElementById('popperMsg');
+
+  // Animate the popper
+  btn.style.animation = 'none';
+  btn.style.animation = 'popperPop 0.5s ease-out forwards';
+  setTimeout(() => {
+    btn.style.animation = 'popperWiggle 1.5s ease-in-out infinite';
+  }, 520);
+
+  // Change popper emoji after first pop
+  if (popCount === 1) btn.textContent = '🎊';
+  else if (popCount === 2) btn.textContent = '🎉';
+  else if (popCount >= 3) btn.textContent = ['🎉','🎊','💥','✨','🥳'][popCount % 5];
+
+  msg.textContent = popMessages[Math.min(popCount - 1, popMessages.length - 1)];
+
+  // Get position for burst origin
+  const rect = btn.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+
+  burstConfetti(originX, originY, popCount);
+  if (popCount >= 2) triggerHeartRain();
+}
+
+function burstConfetti(ox, oy, intensity) {
+  const canvas = document.getElementById('burstCanvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.style.display = 'block';
+  const ctx2 = canvas.getContext('2d');
+
+  const colors = ['#ff6eb4','#f7d716','#9b59b6','#00e5aa','#ff4757','#ff9f43','#ffffff','#e91e8c'];
+  const shapes = ['rect','circle','star'];
+  const emojis = ['❤️','💕','⭐','✨','💖','🌸','💛'];
+
+  const count = 80 + intensity * 20;
+  const particles2 = [];
+
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.random() * Math.PI * 2);
+    const speed = 4 + Math.random() * 14;
+    particles2.push({
+      x: ox, y: oy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 4, // bias upward
+      color: colors[Math.floor(Math.random() * colors.length)],
+      shape: shapes[Math.floor(Math.random() * shapes.length)],
+      size: 6 + Math.random() * 10,
+      life: 1,
+      decay: 0.012 + Math.random() * 0.018,
+      rot: Math.random() * Math.PI * 2,
+      rotV: (Math.random() - 0.5) * 0.3,
+      emoji: Math.random() > 0.65 ? emojis[Math.floor(Math.random() * emojis.length)] : null,
+      emojiSize: 14 + Math.random() * 14,
+    });
+  }
+
+  function drawBurst() {
+    ctx2.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+
+    for (const p of particles2) {
+      if (p.life <= 0) continue;
+      alive = true;
+
+      ctx2.save();
+      ctx2.globalAlpha = p.life;
+      ctx2.translate(p.x, p.y);
+      ctx2.rotate(p.rot);
+
+      if (p.emoji) {
+        ctx2.font = `${p.emojiSize}px serif`;
+        ctx2.textAlign = 'center';
+        ctx2.textBaseline = 'middle';
+        ctx2.fillText(p.emoji, 0, 0);
+      } else if (p.shape === 'rect') {
+        ctx2.fillStyle = p.color;
+        ctx2.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      } else if (p.shape === 'circle') {
+        ctx2.fillStyle = p.color;
+        ctx2.beginPath();
+        ctx2.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+        ctx2.fill();
+      } else {
+        // star
+        ctx2.fillStyle = p.color;
+        ctx2.beginPath();
+        for (let s = 0; s < 5; s++) {
+          const a = (s * Math.PI * 2) / 5 - Math.PI / 2;
+          const ia = a + Math.PI / 5;
+          ctx2.lineTo(Math.cos(a) * p.size * 0.5, Math.sin(a) * p.size * 0.5);
+          ctx2.lineTo(Math.cos(ia) * p.size * 0.2, Math.sin(ia) * p.size * 0.2);
+        }
+        ctx2.closePath();
+        ctx2.fill();
+      }
+      ctx2.restore();
+
+      // Physics
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.35; // gravity
+      p.vx *= 0.97;
+      p.rot += p.rotV;
+      p.life -= p.decay;
+    }
+
+    if (alive) requestAnimationFrame(drawBurst);
+    else {
+      ctx2.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.style.display = 'none';
+    }
+  }
+
+  drawBurst();
+}
+
+function triggerCelebration() {
+  // Legacy: triggered from game win screen
+  const btn = document.getElementById('popperBtn');
+  if (btn) {
+    btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+      const rect = btn.getBoundingClientRect();
+      popThePopper({ clientX: rect.left + rect.width/2, clientY: rect.top + rect.height/2 });
+    }, 600);
+  }
+}
+
+function triggerHeartRain() {
+  const rainCanvas = document.getElementById('heartRain');
+  const rctx = rainCanvas.getContext('2d');
+  rainCanvas.width = window.innerWidth;
+  rainCanvas.height = window.innerHeight;
+  rainCanvas.classList.add('active');
+
+  const rainDrops = [];
+  const emojis = ['❤️','💕','💖','💗','✨','🌟'];
+  for (let i = 0; i < 60; i++) {
+    rainDrops.push({
+      x: Math.random() * rainCanvas.width,
+      y: Math.random() * -500,
+      vy: 1 + Math.random() * 3,
+      emoji: emojis[Math.floor(Math.random() * emojis.length)],
+      size: 16 + Math.random() * 20,
+    });
+  }
+
+  let frame = 0;
+  function rainLoop() {
+    rctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+    for (const d of rainDrops) {
+      rctx.font = `${d.size}px serif`;
+      rctx.textAlign = 'center';
+      rctx.fillText(d.emoji, d.x, d.y);
+      d.y += d.vy;
+      if (d.y > rainCanvas.height + 30) d.y = -30;
+    }
+    frame++;
+    if (frame < 300) requestAnimationFrame(rainLoop);
+    else { rainCanvas.classList.remove('active'); rctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height); }
+  }
+  rainLoop();
+}
+
+// Start game loop
+gameLoop();
+</script>
+</body>
+</html>
